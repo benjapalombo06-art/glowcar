@@ -315,16 +315,6 @@
       max-width: 480px;
       margin: 24px auto 0;
       text-align: center;
-      display: none; /* Se muestra solo con el gesto secreto (5 toques al logo del pie de página) */
-    }
-    .admin-resenas.visible {
-      display: block;
-    }
-    .admin-resenas a#admin-toggle {
-      color: var(--muted);
-      font-size: 0.72rem;
-      text-decoration: underline;
-      cursor: pointer;
     }
     #admin-login-box {
       display: none;
@@ -1221,8 +1211,8 @@
     <a href="#domicilio">A DOMICILIO</a>
     <a href="#turno">PEDÍ TU TURNO</a>
     <a href="#publicaciones">ÚLTIMAS PUBLICACIONES</a>
-    <a href="#resenas">RESEÑAS</a>
     <a href="#redes">REDES</a>
+    <a href="#resenas">RESEÑAS</a>
   </div>
   <div class="nav-right">
     <button class="theme-toggle" id="themeToggle" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar tema">
@@ -1243,8 +1233,8 @@
   <a href="#domicilio" onclick="closeMenu()">A DOMICILIO</a>
   <a href="#turno" onclick="closeMenu()">PEDÍ TU TURNO</a>
   <a href="#publicaciones" onclick="closeMenu()">ÚLTIMAS PUBLICACIONES</a>
-  <a href="#resenas" onclick="closeMenu()">RESEÑAS</a>
   <a href="#redes" onclick="closeMenu()">REDES</a>
+  <a href="#resenas" onclick="closeMenu()">RESEÑAS</a>
 </div>
 
 <script>
@@ -1453,12 +1443,11 @@
   <div class="promo-grid fade-in">
     <div class="promo-card">
       <span class="promo-tag">SEMANA DE LA MARCA</span>
-      <span class="promo-text">25% <span class="promo-off">OFF</span> en <strong>FORD</strong></span>
+      <span class="promo-text">25% <span class="promo-off">OFF</span> en <strong>CHEVROLET</strong></span>
     </div>
     <div class="promo-card">
-      <span class="promo-tag">RECOMENDÁ Y GANÁ</span>
-      <span class="promo-text">Traé un amigo que haga un servicio</span>
-      <span class="promo-text">y ambos obtienen <span class="promo-off">15%</span> OFF en su próximo turno</span>
+      <span class="promo-tag">BIENVENIDA</span>
+      <span class="promo-text">15% <span class="promo-off">OFF</span> en tu <strong>PRIMER SERVICIO</strong></span>
     </div>
     <!-- ═══ PLANTILLA: para agregar una nueva promo, copiar el bloque de abajo, ═══
          descomentarlo y completar el tag y el texto.
@@ -1537,12 +1526,12 @@
         <p class="checks-category" style="margin-top:12px;">🎁 Promociones vigentes <span style="font-weight:400; color:var(--muted); font-size:0.75rem;">(no acumulables, se puede elegir solo una)</span></p>
         <div id="promo-checks" style="margin-top:8px; display:flex; flex-direction:column; gap:6px;">
           <label class="check-item promo-check-item" style="background:rgba(255,107,0,0.07); border:1px solid rgba(255,107,0,0.25); border-radius:10px; padding:12px 14px;">
-            <input type="checkbox" class="promo-check" data-promo="25% OFF Ford" onchange="seleccionarUnaPromo(this)">
-            🎉 Quiero aplicar la promo vigente: <strong>25% OFF Ford</strong>
+            <input type="checkbox" class="promo-check" data-promo="25% OFF Chevrolet" onchange="seleccionarUnaPromo(this)">
+            🎉 Quiero aplicar la promo vigente: <strong>25% OFF Chevrolet</strong>
           </label>
           <label class="check-item promo-check-item" style="background:rgba(255,107,0,0.07); border:1px solid rgba(255,107,0,0.25); border-radius:10px; padding:12px 14px;">
-            <input type="checkbox" class="promo-check" data-promo="Recomendá y Ganá: traje un amigo que hizo un servicio, 15% OFF para ambos" onchange="seleccionarUnaPromo(this)">
-            🎉 Quiero aplicar la promo vigente: <strong>Recomendá y Ganá – 15% OFF para ambos en sus próximos turnos</strong>
+            <input type="checkbox" class="promo-check" data-promo="15% OFF primer servicio" onchange="seleccionarUnaPromo(this)">
+            🎉 Quiero aplicar la promo vigente: <strong>15% OFF en mi primer servicio</strong>
           </label>
           <!-- ═══ PLANTILLA: para sumar otra promoción al formulario, ═══
                copiar el <label> de arriba, pegarlo aquí debajo, descomentarlo
@@ -1777,7 +1766,7 @@
              Línea ~1250 · Pegame el nuevo link y te lo proceso
              ===================================================== -->
         <iframe
-          src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fphoto%2F%3Ffbid%3D122113098411380640&show_text=true&width=380"
+          src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fphoto%2F%3Ffbid%3D122116167519380640%26set%3Da.122097031677380640&show_text=true&width=380"
           width="380" height="580" frameborder="0" scrolling="no"
           allowfullscreen="true"
           allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
@@ -1816,7 +1805,7 @@
                 Formato: https://www.instagram.com/p/CODIGO/embed/captioned/
              ===================================================== -->
         <iframe
-          src="https://www.instagram.com/p/DbF0659CFwA/embed/captioned/"
+          src="https://www.instagram.com/p/Dblj28imilM/embed/captioned/"
           width="380" height="480" frameborder="0" scrolling="no"
           allowtransparency="true"
           style="border:none; overflow:hidden; max-width:100%;">
@@ -1827,48 +1816,6 @@
 
   </div>
 
-</section>
-
-<!-- RESEÑAS -->
-<section id="resenas">
-  <h2 class="section-title fade-in">Lo que dicen <span>nuestros clientes</span></h2>
-  <div class="section-divider"></div>
-
-  <div class="resenas-resumen fade-in">
-    <span class="resenas-promedio" id="resenas-promedio">–</span>
-    <div class="resenas-estrellas-prom" id="resenas-estrellas-prom">☆☆☆☆☆</div>
-    <span class="resenas-cantidad" id="resenas-cantidad">Cargando reseñas...</span>
-  </div>
-
-  <div class="resenas-lista fade-in" id="resenas-lista"></div>
-
-  <div class="resenas-form-wrap fade-in">
-    <h3>Dejanos tu reseña</h3>
-    <form id="form-resena" onsubmit="return false;">
-      <input type="text" id="r-nombre" placeholder="Tu nombre" maxlength="60">
-      <div class="estrellas-input" id="estrellas-input">
-        <span data-val="1">★</span>
-        <span data-val="2">★</span>
-        <span data-val="3">★</span>
-        <span data-val="4">★</span>
-        <span data-val="5">★</span>
-      </div>
-      <textarea id="r-comentario" placeholder="Contanos tu experiencia..." maxlength="500"></textarea>
-      <p class="resena-error" id="resena-error"></p>
-      <button type="button" onclick="enviarResena()">Publicar reseña</button>
-    </form>
-  </div>
-
-  <!-- Acceso solo para GLOWCAR: no se muestra a los clientes de forma destacada -->
-  <div class="admin-resenas">
-    <a href="#" id="admin-toggle">Acceso administrador</a>
-    <div id="admin-login-box">
-      <input type="email" id="admin-email" placeholder="Email">
-      <input type="password" id="admin-pass" placeholder="Contraseña">
-      <button type="button" id="admin-login-btn">Ingresar</button>
-      <span id="admin-error"></span>
-    </div>
-  </div>
 </section>
 
 <!-- REDES -->
@@ -1914,9 +1861,53 @@
   </div>
 </section>
 
+<!-- RESEÑAS -->
+<section id="resenas">
+  <h2 class="section-title fade-in">RESEÑAS</h2>
+  <div class="section-divider"></div>
+
+  <div class="resenas-resumen fade-in">
+    <span class="resenas-promedio" id="resenas-promedio">–</span>
+    <div class="resenas-estrellas-prom" id="resenas-estrellas-prom">☆☆☆☆☆</div>
+    <span class="resenas-cantidad" id="resenas-cantidad">Cargando reseñas...</span>
+  </div>
+
+  <div class="resenas-lista fade-in" id="resenas-lista"></div>
+
+  <div class="resenas-form-wrap fade-in">
+    <h3>Dejanos tu reseña</h3>
+    <form id="form-resena" onsubmit="return false;">
+      <input type="text" id="r-nombre" placeholder="Tu nombre" maxlength="60">
+      <div class="estrellas-input" id="estrellas-input">
+        <span data-val="1">★</span>
+        <span data-val="2">★</span>
+        <span data-val="3">★</span>
+        <span data-val="4">★</span>
+        <span data-val="5">★</span>
+      </div>
+      <textarea id="r-comentario" placeholder="Contanos tu experiencia..." maxlength="500"></textarea>
+      <p class="resena-error" id="resena-error"></p>
+      <button type="button" onclick="enviarResena()">Publicar reseña</button>
+    </form>
+  </div>
+
+  <!-- Acceso admin: NO hay link ni botón visible en la página.
+       Se activa solo entrando a la web con ?glowcar_admin=1 al final de la URL,
+       por ejemplo: https://tusitio.com/?glowcar_admin=1
+       Ese link es el que solo vos conocés. -->
+  <div class="admin-resenas" id="admin-resenas" style="display:none;">
+    <div id="admin-login-box">
+      <input type="email" id="admin-email" placeholder="Email">
+      <input type="password" id="admin-pass" placeholder="Contraseña">
+      <button type="button" id="admin-login-btn">Ingresar</button>
+      <span id="admin-error"></span>
+    </div>
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer>
-  <div class="f-logo" id="f-logo">GLOWCAR</div>
+  <div class="f-logo">GLOWCAR</div>
   <p>Estética Vehicular & Limpieza para el Hogar · Bahía Blanca · Vamos a Domicilio</p>
 </footer>
 
@@ -1997,12 +1988,12 @@
   // 👇 PEGÁ ACÁ TU CONFIGURACIÓN DE FIREBASE
   // (Firebase Console > ⚙️ Configuración del proyecto > Tus apps > SDK setup and configuration)
   const firebaseConfig = {
-    apiKey: "AIzaSyAPRnMNpwAYeJ9EDO5cGgZSP_-Dk2cWnys",
-    authDomain: "glowcar-ea9bc.firebaseapp.com",
-    projectId: "glowcar-ea9bc",
-    storageBucket: "glowcar-ea9bc.firebasestorage.app",
-    messagingSenderId: "77589166222",
-    appId: "1:77589166222:web:5c454418d388af80c771df"
+    apiKey: "PEGAR_ACA",
+    authDomain: "PEGAR_ACA",
+    projectId: "PEGAR_ACA",
+    storageBucket: "PEGAR_ACA",
+    messagingSenderId: "PEGAR_ACA",
+    appId: "PEGAR_ACA"
   };
   // ═══════════════════════════════════════════════════════════════
 
@@ -2061,72 +2052,61 @@
   }
 
   // ── Cargar y mostrar reseñas en tiempo real ──
-  let ultimoSnapshotResenas = null;
-
-  function renderizarResenas(snapshot) {
-    const lista = document.getElementById('resenas-lista');
-    lista.innerHTML = '';
-    let suma = 0;
-    let total = 0;
-
-    snapshot.forEach(docSnap => {
-      const r = docSnap.data();
-      total++;
-      suma += r.estrellas;
-
-      const card = document.createElement('div');
-      card.className = 'resena-card';
-      card.innerHTML = `
-        <div class="resena-top">
-          <span class="resena-nombre">${escaparHTML(r.nombre)}</span>
-          <span class="resena-estrellas">${estrellasTexto(r.estrellas)}</span>
-        </div>
-        <p class="resena-texto">${escaparHTML(r.comentario)}</p>
-        ${esAdmin ? `<button class="resena-borrar" data-id="${docSnap.id}">🗑 Borrar</button>` : ''}
-      `;
-      lista.appendChild(card);
-    });
-
-    if (total === 0) {
-      lista.innerHTML = '<div class="resena-vacio">Todavía no hay reseñas. ¡Sé el primero en dejar la tuya!</div>';
-    }
-
-    if (esAdmin) {
-      document.querySelectorAll('.resena-borrar').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          if (confirm('¿Borrar esta reseña? No se puede deshacer.')) {
-            try {
-              await deleteDoc(doc(db, 'resenas', btn.dataset.id));
-            } catch (e) {
-              alert('No se pudo borrar. Probá volver a iniciar sesión como administrador.');
-            }
-          }
-        });
-      });
-    }
-
-    const promedioEl = document.getElementById('resenas-promedio');
-    const cantidadEl = document.getElementById('resenas-cantidad');
-    const estProm    = document.getElementById('resenas-estrellas-prom');
-    if (total === 0) {
-      promedioEl.textContent = '–';
-      estProm.textContent = '☆☆☆☆☆';
-      cantidadEl.textContent = 'Sé el primero en dejar tu reseña';
-    } else {
-      const promedio = suma / total;
-      promedioEl.textContent = promedio.toFixed(1);
-      estProm.textContent = estrellasTexto(Math.round(promedio));
-      cantidadEl.textContent = `Basado en ${total} reseña${total === 1 ? '' : 's'}`;
-    }
-  }
-
   function iniciarListadoResenas() {
     const resenasRef = collection(db, 'resenas');
     const q = query(resenasRef, orderBy('fecha', 'desc'));
 
     onSnapshot(q, (snapshot) => {
-      ultimoSnapshotResenas = snapshot;
-      renderizarResenas(snapshot);
+      const lista = document.getElementById('resenas-lista');
+      lista.innerHTML = '';
+      let suma = 0;
+      let total = 0;
+
+      snapshot.forEach(docSnap => {
+        const r = docSnap.data();
+        total++;
+        suma += r.estrellas;
+
+        const card = document.createElement('div');
+        card.className = 'resena-card';
+        card.innerHTML = `
+          <div class="resena-top">
+            <span class="resena-nombre">${escaparHTML(r.nombre)}</span>
+            <span class="resena-estrellas">${estrellasTexto(r.estrellas)}</span>
+          </div>
+          <p class="resena-texto">${escaparHTML(r.comentario)}</p>
+          ${esAdmin ? `<button class="resena-borrar" data-id="${docSnap.id}">🗑 Borrar</button>` : ''}
+        `;
+        lista.appendChild(card);
+      });
+
+      if (total === 0) {
+        lista.innerHTML = '<div class="resena-vacio">Todavía no hay reseñas. ¡Sé el primero en dejar la tuya!</div>';
+      }
+
+      if (esAdmin) {
+        document.querySelectorAll('.resena-borrar').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            if (confirm('¿Borrar esta reseña? No se puede deshacer.')) {
+              await deleteDoc(doc(db, 'resenas', btn.dataset.id));
+            }
+          });
+        });
+      }
+
+      const promedioEl = document.getElementById('resenas-promedio');
+      const cantidadEl = document.getElementById('resenas-cantidad');
+      const estProm    = document.getElementById('resenas-estrellas-prom');
+      if (total === 0) {
+        promedioEl.textContent = '–';
+        estProm.textContent = '☆☆☆☆☆';
+        cantidadEl.textContent = 'Sé el primero en dejar tu reseña';
+      } else {
+        const promedio = suma / total;
+        promedioEl.textContent = promedio.toFixed(1);
+        estProm.textContent = estrellasTexto(Math.round(promedio));
+        cantidadEl.textContent = `Basado en ${total} reseña${total === 1 ? '' : 's'}`;
+      }
     });
   }
 
@@ -2166,25 +2146,16 @@
     }
   };
 
-  // ── Acceso administrador ──
-  const adminToggle   = document.getElementById('admin-toggle');
-  const adminLoginBox = document.getElementById('admin-login-box');
-  const adminResenasBox = document.querySelector('.admin-resenas');
+  // ── Acceso administrador (oculto: solo por link secreto ?glowcar_admin=1) ──
+  const adminResenasWrap = document.getElementById('admin-resenas');
+  const adminLoginBox    = document.getElementById('admin-login-box');
+  const urlParams        = new URLSearchParams(window.location.search);
+  const linkSecretoAdmin = urlParams.get('glowcar_admin') === '1';
 
-  // Acceso oculto: el botón de admin solo aparece si en la URL está
-  // el parámetro secreto correcto, ej: https://glowcar.com.ar/?admin=glowcar-2026
-  // 👇 Cambiá esta palabra por la que quieras usar como "llave secreta"
-  const CLAVE_SECRETA_ADMIN = "Leonpalombo912";
-  const parametrosURL = new URLSearchParams(window.location.search);
-  if (parametrosURL.get('admin') === CLAVE_SECRETA_ADMIN) {
-    adminResenasBox.classList.add('visible');
+  if (linkSecretoAdmin) {
+    adminResenasWrap.style.display = 'block';
+    adminLoginBox.style.display = 'flex';
   }
-
-  adminToggle.addEventListener('click', (e) => {
-    e.preventDefault();
-    if (esAdmin) return;
-    adminLoginBox.style.display = adminLoginBox.style.display === 'flex' ? 'none' : 'flex';
-  });
 
   document.getElementById('admin-login-btn').addEventListener('click', async () => {
     if (!configListo) return;
@@ -2203,16 +2174,12 @@
     onAuthStateChanged(auth, (user) => {
       esAdmin = !!user;
       if (esAdmin) {
-        adminToggle.textContent = 'Sesión de administrador activa (tocá para salir)';
-        adminToggle.onclick = async (e) => { e.preventDefault(); await signOut(auth); };
-        adminLoginBox.style.display = 'none';
-        adminResenasBox.classList.add('visible');
-      } else {
-        adminToggle.textContent = 'Acceso administrador';
-        adminToggle.onclick = null;
+        // Sesión guardada: mientras sigas logueado en este navegador, los
+        // botones de borrar van a seguir apareciendo aunque cierres el link.
+        adminResenasWrap.style.display = 'none';
+      } else if (linkSecretoAdmin) {
+        adminResenasWrap.style.display = 'block';
       }
-      // Volvemos a dibujar la lista para que aparezca/desaparezca el botón de borrar
-      if (ultimoSnapshotResenas) renderizarResenas(ultimoSnapshotResenas);
     });
     iniciarListadoResenas();
   }
